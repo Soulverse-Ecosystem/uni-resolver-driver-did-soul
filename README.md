@@ -55,7 +55,7 @@ Historical versions work through `?versionId=`, `?versionNumber=` or `?versionTi
 ```sh
 npm install
 npm run build
-SOUL_REGISTRY_URL=https://did-stage.soulverse.us node dist/main
+SOUL_REGISTRY_URL=https://did-stage.soulverse.world node dist/main
 ```
 
 ```sh

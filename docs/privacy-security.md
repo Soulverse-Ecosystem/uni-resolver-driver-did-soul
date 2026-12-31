@@ -111,7 +111,6 @@ Stated so they are not mistaken for solved problems.
   audit.
 - **Single operator.** One organization runs the registry. The method limits what that operator
   can forge, but availability and freshness rest with it.
-- **No production deployment.** The method runs on staging only.
 
 ## 7. Residual risks
 

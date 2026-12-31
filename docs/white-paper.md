@@ -94,9 +94,8 @@ swarm, so it provides durability rather than independent public audit.
 
 ## 7. Deployment status
 
-The registry, the SDK, and a Universal Resolver driver are implemented. The method is deployed on
-staging and has not yet run in production. The driver performs full local verification rather than
-proxying the registry's answer, so a compromised registry cannot induce it to return a document
+The registry, the SDK, and a Universal Resolver driver are implemented. The method runs
+in production. The driver performs full local verification rather than proxying the registry's answer, so a compromised registry cannot induce it to return a document
 that does not verify.
 
 ## 8. Use cases

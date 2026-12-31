@@ -1,6 +1,7 @@
 # The did:soul Method Specification
 
-**Status:** draft. Implemented and deployed on staging.
+**Status:** version 1.0. Implemented and running in production at `https://did.soulverse.world`.
+**License:** the reference driver and the `@soulverse-sdk/did-soul-core` package are under Apache 2.0.
 **Profile of:** [did:webvh](https://identity.foundation/didwebvh/) v1.0.
 
 ## Abstract
@@ -14,13 +15,14 @@ holds no key material.
 ## Relationship to did:webvh
 
 An implementation of did:webvh v1.0 can verify a `did:soul` log by supplying the identifier
-syntax below. The differences are:
+syntax and the method string below. The differences are:
 
 | | did:webvh | did:soul |
 | --- | --- | --- |
 | Identifier | `did:webvh:{scid}:{domain}[:{path}]` | `did:soul:{scid}` |
 | Location | Encoded in the identifier | Not encoded |
 | Log retrieval | Derived from the domain | Registry endpoint |
+| `parameters.method` | `did:webvh:1.0` | `did:soul:1.0` |
 | SCID derivation | Identical | Identical |
 | Entry chaining and proofs | Identical | Identical |
 
@@ -73,7 +75,7 @@ A log is JSON Lines: one entry per line, in order, no enclosing array.
 {
   "versionId": "1-QmXk9…",
   "versionTime": "2020-01-01T00:00:00Z",
-  "parameters": { "method": "did:webvh:1.0", "scid": "QmaPK5…", "updateKeys": ["z6Mk…"] },
+  "parameters": { "method": "did:soul:1.0", "scid": "QmaPK5…", "updateKeys": ["z6Mk…"] },
   "state": { "@context": [...], "id": "did:soul:QmaPK5…", ... },
   "proof": [ { "type": "DataIntegrityProof", "cryptosuite": "eddsa-jcs-2022", ... } ]
 }
@@ -160,7 +162,42 @@ produce the same document.
 
 ## Security considerations
 
-See `docs/privacy-security.md`.
+The registry verifies and publishes entries, and holds no private key. A compromised registry can
+refuse to publish, withhold a log, or serve an old but valid one. It cannot forge an entry, because
+it has no update key. It cannot change published history, because every entry commits to the hash
+of the entry before it. It cannot put another document behind an identifier, because the SCID
+commits to the genesis entry.
+
+- **Tampering and replay.** Editing, reordering or repeating an entry breaks the hash chain. A key
+  that was rotated out cannot sign a later entry.
+- **Key compromise.** Whoever holds a current update key can rotate the keys and take over the
+  identifier. Keys MUST be generated from a secure random source on the client and MUST NOT be
+  derived from a value that a server supplies or can predict.
+- **Key loss.** The method has no recovery. A holder who loses every update key loses control of the
+  identifier. Listing several `updateKeys`, held on separate devices, reduces this risk.
+- **Stale or different histories.** Witnesses are not enforced. A verifier cannot always tell an old
+  log from the current one, and an operator could serve different valid histories to different
+  parties. This is detectable by anyone who holds an earlier copy, but it is not prevented.
+- **Denial of service.** Publishing needs no credential, because an entry proves itself. A registry
+  MUST limit the rate of writes per client.
+- **Signature validity.** Ed25519 is verified under RFC 8032 without the ZIP-215 relaxations, and
+  small-order keys are rejected, so all implementations agree on which signatures are valid.
+
+More detail is in [`privacy-security.md`](privacy-security.md).
+
+## Privacy considerations
+
+Logs and DID documents are public and can be copied by anyone. Personal data MUST NOT be placed in
+a DID document or a log. The log is append-only, so a value that was published once can be replaced
+but not withdrawn. Deactivation is not deletion: the history stays readable.
+
+- **Correlation.** The identifier says nothing about its subject, but it is stable. Using it in
+  several places links those places. Subjects who want to stay unlinkable should use a separate
+  identifier for each context.
+- **Service endpoints.** An endpoint in a DID document can reveal who the subject is or works with.
+- **Metadata.** The registry sees which identifiers are published and resolved, and from which
+  network address. Verifying a log that the holder presents directly needs no request to the
+  registry.
 
 ## Notes for implementers
 

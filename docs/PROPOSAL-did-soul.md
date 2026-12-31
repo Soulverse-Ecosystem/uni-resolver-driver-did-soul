@@ -65,7 +65,7 @@ Stated plainly, including the ones that are unresolved today.
 - **Single operator.** The registry is currently run by one organization. The method's
   guarantees limit what that operator can do, but availability still rests with it.
 - **Implementation maturity.** One registry implementation, one SDK, and one Universal Resolver
-  driver exist. The method is deployed on staging and has not yet run in production.
+  driver exist. The method runs in production since December 2026.
 
 ## Design
 

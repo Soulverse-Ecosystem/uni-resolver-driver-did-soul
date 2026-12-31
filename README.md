@@ -73,3 +73,7 @@ Anything else is rejected before a network call is made.
 - [`docs/privacy-security.md`](docs/privacy-security.md) security and privacy considerations
 - [`docs/PROPOSAL-did-soul.md`](docs/PROPOSAL-did-soul.md) DIF method recommendation proposal
 - [`docs/white-paper.md`](docs/white-paper.md) overview
+
+## License
+
+[Apache 2.0](LICENSE). It does not cover the Soulverse name or logo.
